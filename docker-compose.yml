@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: infrastructure
+      POSTGRES_USER: crud_user
+      POSTGRES_PASSWORD: crud_password
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+volumes:
+    postgres_data:
