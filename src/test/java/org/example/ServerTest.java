@@ -1,5 +1,6 @@
 package org.example;
 
+import org.example.model.Server;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
